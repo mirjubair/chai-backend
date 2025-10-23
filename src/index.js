@@ -8,7 +8,17 @@ dotenv.config({
 })
 
 
-connectDB()
+connectDB()   // as async returns promise by definition
+.then(()=>{
+  app.listen(process.env.PORT || 8000,()=>{
+    console.log(` Server is running at port : ${process.env.port}`);
+    
+  })
+})
+.catch((err)=>{
+  console.log("MONGODB connection failed !!! ", err);
+  
+})
 
 
 
